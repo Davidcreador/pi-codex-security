@@ -132,7 +132,8 @@ export async function runCodexSecurityScan(
 				: null,
 		};
 	} finally {
-		await security.close();
+		// Never let a close() failure mask the scan result or error.
+		await security.close().catch(() => {});
 	}
 }
 
@@ -155,6 +156,6 @@ export async function checkAuthStatus(): Promise<AuthStatus> {
 			envHints,
 		};
 	} finally {
-		await security.close();
+		await security.close().catch(() => {});
 	}
 }
