@@ -91,14 +91,15 @@ npm test
 
 ## Release
 
-Releases are tag-driven (`.github/workflows/release.yml`):
+Publishing is manual; the tag-driven workflow (`.github/workflows/release.yml`) verifies the build and creates the GitHub Release:
 
 ```bash
 npm version patch   # or minor / major — bumps version, commits, tags vX.Y.Z
+npm publish         # manual publish (requires npm login)
 git push --follow-tags
 ```
 
-The workflow runs typecheck + tests, publishes to npm with provenance, and creates a GitHub Release. Requires an `NPM_TOKEN` secret (granular access token with publish rights) in the repo settings.
+On the tag push the workflow re-runs typecheck + tests, skips `npm publish` when the version is already on the registry, and creates a GitHub Release with generated notes. If an `NPM_TOKEN` secret (or npm Trusted Publisher) is configured later, the workflow publishes automatically whenever the tagged version isn't on npm yet.
 
 ## License
 

@@ -7,7 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-02-15
+## [0.1.2] - 2026-07-29
+
+### Fixed
+
+- A failing `CodexSecurity.close()` no longer masks the original scan error (or an Esc abort) in `security_scan` and `security_auth_status`.
+
+### Changed
+
+- Release workflow is idempotent: `npm publish` is skipped when the tag's version is already on the registry, so the GitHub Release step always runs.
+- GitHub Actions bumped to `checkout@v7` / `setup-node@v7`.
+
+## [0.1.1] - 2026-07-29
 
 ### Added
 
